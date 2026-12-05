@@ -31,4 +31,15 @@ Object.assign(Main.prototype, Sort)
 const mainOne = new Main;
 mainOne.addProject('Default');
 
+const addProjectButton = document.querySelector(".add-project")
+// const closeProjectModal = document.querySelector("")
+const addProjectModal = document.querySelector(".add-project-modal")
+
+addProjectButton.addEventListener("click", function() {
+  addProjectModal.classList.add("open");
+});
+
+// addProjectButton.addEventListener("click", () => {
+//   addProjectModal.classList.remove("open");
+// });
 
