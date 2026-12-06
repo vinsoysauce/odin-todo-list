@@ -47,6 +47,7 @@
     transition: all 0.3s ease-in-out;
     z-index: -1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     width:100vw;
@@ -89,4 +90,9 @@
   width: 120px;
   height: 30px;
   text-align: center;
+}
+
+.form-container > .label {
+  display: flex;
+  flex-direction: column;
 }
