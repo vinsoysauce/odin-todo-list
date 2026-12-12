@@ -35,8 +35,9 @@ const addProjectButton = document.querySelector(".add-project")
 const closeProjectModal = document.querySelector("#cancel")
 const addProjectModal = document.querySelector(".add-project-modal")
 const sidebar = document.querySelector(".sidebar");
-
-let project;
+const main = document.querySelector(".main");
+const header = document.querySelector(".project-header");
+const titleButtons = document.querySelector(".title-buttons");
 
 addProjectButton.addEventListener("click", function() {
   addProjectModal.classList.add("open");
@@ -48,10 +49,29 @@ closeProjectModal.addEventListener("click", function() {
 
 const saveProject = document.querySelector("#form");
 
+
 saveProject.addEventListener('submit', (event) => {
   event.preventDefault();
   const title = document.getElementById('project_title').value;
-  const newTitle = document.createElement("div");
+  const newTitle = document.createElement("button");
+  newTitle.classList.add('title-buttons');
   newTitle.textContent = title;
+  header.textContent = title;
+  newTitle.addEventListener('click', function() {
+    header.textContent = title;
+    main.appendChild(header);
+  })
   sidebar.appendChild(newTitle)
+  main.appendChild(header);
+  addProjectModal.classList.remove("open");
+  saveProject.reset();
 })
+
+
+
+// newTitle.addEventListener("click", (event) => {
+//   event.preventDefault();
+//   const title = document.createElement("h1");
+//   title.textContent = current;
+//   main.appendChild(title);
+// })
