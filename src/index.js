@@ -53,11 +53,24 @@ const saveProject = document.querySelector("#form");
 
 saveProject.addEventListener('submit', (event) => {
   event.preventDefault();
+
+  const choice = ["Sort By Date", "Sort By Priority"]
+
   const title = document.getElementById('project_title').value;
   const newTitle = document.createElement("button");
   const editButton = document.createElement("button");
   const deleteButton = document.createElement("button");
-  const newTaskButton = document.createElement("button"); 
+  const newTaskButton = document.createElement("button");
+  const sortButton = document.createElement("select"); 
+  sortButton.id = "select";
+
+  for (let i = 0; i < choice.length; i++) {
+    let option = document.createElement("option")
+    option.value = choice[i];
+    option.text = choice[i];
+    sortButton.appendChild(option);
+  }
+
   newTitle.classList.add('title-buttons');
   newTitle.textContent = title;
   header.textContent = title;
@@ -68,12 +81,14 @@ saveProject.addEventListener('submit', (event) => {
   header.appendChild(editButton);
   header.appendChild(deleteButton);
   content.appendChild(newTaskButton);
+  content.appendChild(sortButton)
   newTitle.addEventListener('click', function() {
     header.textContent = title;
     content.textContent = '';
     header.appendChild(editButton);
     header.appendChild(deleteButton);
     content.appendChild(newTaskButton)
+    content.appendChild(sortButton)
   })
   sidebar.appendChild(newTitle)
   addProjectModal.classList.remove("open");
