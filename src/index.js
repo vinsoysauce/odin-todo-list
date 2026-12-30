@@ -90,6 +90,11 @@ saveProject.addEventListener('submit', (event) => {
     content.appendChild(newTaskButton)
     content.appendChild(sortButton)
   })
+
+  newTaskButton.addEventListener('click', function() {
+    
+  })
+
   sidebar.appendChild(newTitle)
   addProjectModal.classList.remove("open");
   saveProject.reset();
