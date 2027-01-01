@@ -33,7 +33,8 @@ mainOne.addProject('Default');
 
 const addProjectButton = document.querySelector(".add-project")
 const addTaskModal = document.querySelector(".add-task-modal")
-const closeProjectModal = document.querySelector("#cancel")
+const closeProjectModal = document.querySelector(".project-save-close > #cancel")
+const closeTaskModal = document.querySelector(".task-save-close > #cancel")
 const addProjectModal = document.querySelector(".add-project-modal")
 const sidebar = document.querySelector(".sidebar");
 // const main = document.querySelector(".main");
@@ -44,6 +45,10 @@ const content = document.querySelector(".main > .content");
 addProjectButton.addEventListener("click", function() {
   addProjectModal.classList.add("open");
 });
+
+closeTaskModal.addEventListener('click', function() {
+addTaskModal.classList.remove("open")
+  })
 
 closeProjectModal.addEventListener("click", function() {
   addProjectModal.classList.remove("open");
