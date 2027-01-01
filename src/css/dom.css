@@ -55,7 +55,30 @@
     background-color:rgba(0,0,0,0.2);
 }
 
+.add-task-modal {
+  opacity: 0;
+  position:fixed;
+  top:0;
+  left:0;
+  right: 0;
+  bottom: 0;
+  transition: all 0.3s ease-in-out;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width:100vw;
+  height:100vh;
+  background-color:rgba(0,0,0,0.2);
+}
+
 .add-project-modal.open {
+    opacity: 1;
+    z-index: 999;
+}
+
+.add-task-modal.open {
     opacity: 1;
     z-index: 999;
 }
@@ -64,7 +87,7 @@
     padding: 15px;
 }
 
-.modal-inner {
+/* .modal-inner {
     background-color: white;
     border-radius: 5px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0,3);
@@ -76,7 +99,7 @@
 
 .modal-buttons {
     padding: 15px;
-}
+} */
 
 .save-cancel-buttons > #cancel {
    background-color: white;

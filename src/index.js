@@ -32,6 +32,7 @@ const mainOne = new Main;
 mainOne.addProject('Default');
 
 const addProjectButton = document.querySelector(".add-project")
+const addTaskModal = document.querySelector(".add-task-modal")
 const closeProjectModal = document.querySelector("#cancel")
 const addProjectModal = document.querySelector(".add-project-modal")
 const sidebar = document.querySelector(".sidebar");
@@ -46,7 +47,7 @@ addProjectButton.addEventListener("click", function() {
 
 closeProjectModal.addEventListener("click", function() {
   addProjectModal.classList.remove("open");
-})
+});
 
 const saveProject = document.querySelector("#form");
 
@@ -81,7 +82,8 @@ saveProject.addEventListener('submit', (event) => {
   header.appendChild(editButton);
   header.appendChild(deleteButton);
   content.appendChild(newTaskButton);
-  content.appendChild(sortButton)
+  content.appendChild(sortButton);
+
   newTitle.addEventListener('click', function() {
     header.textContent = title;
     content.textContent = '';
@@ -92,7 +94,7 @@ saveProject.addEventListener('submit', (event) => {
   })
 
   newTaskButton.addEventListener('click', function() {
-    
+    addTaskModal.classList.add("open")
   })
 
   sidebar.appendChild(newTitle)
